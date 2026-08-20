@@ -9,7 +9,6 @@ $gap: 2px;
   justify-content: flex-start;
 }
 
-
 .modalContent {
   @include flex(column);
   padding: var(--spacing-lg);
@@ -37,8 +36,7 @@ $gap: 2px;
 .select {
   @include flex(row, space-between, center);
   width: 100%;
-  background-color: white; 
-  border: 1px solid var(--color-neutral-4); 
+  background-color: var(--color-neutral-5);
   border-radius: var(--border-radius-inner);
   padding: var(--spacing-sm);
   gap: var(--spacing-sm);
@@ -100,7 +98,7 @@ $gap: 2px;
 
 .toggleSelect {
   @include flex;
-  border-left: 2px solid var(--color-neutral-4); 
+  border-left: 2px solid var(--color-neutral-4);
   padding-left: var(--spacing-sm);
   margin-left: var(--spacing-sm);
   color: var(--color-neutral-3);
@@ -114,9 +112,11 @@ $gap: 2px;
 .selectedCategoriesWrapper {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--spacing-xs);
   justify-content: flex-start;
   flex-grow: 1;
+  min-width: 0;
   min-height: 40px;
 }
 
@@ -223,38 +223,23 @@ $gap: 2px;
 
 .flexContainer {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: var(--spacing-xs);
   width: 100%;
   justify-content: flex-start;
-  padding-top: 5px;
 
-  @media (max-width: 768px) {
-    gap: var(--spacing-xxs);
-    padding-top: 10px;
-  }
-
-  @media (max-width: 480px) {
-    gap: calc(var(--spacing-xxs) / 1.5); 
-    padding-top: 12px;
-  }
-
-  @media (max-width: 390px) {
-    gap: calc(var(--spacing-xxs) / 2); 
-    padding-top: 12px;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 
 .flexContainerItem {
   display: flex;
-  align-items: flex-start;
-  flex: 0 1 auto; 
-  max-width: 100%;
-   min-width: 40px;
+  align-items: center;
+  flex: 0 0 auto;
   height: auto;
   white-space: nowrap;
-
-  @media (max-width: 100%) {
-    min-width: 120px; 
-  }
 }
